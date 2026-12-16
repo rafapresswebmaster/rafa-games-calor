@@ -29,6 +29,7 @@ jobs:
         working-directory: app
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_GA_ID: ${{ vars.VITE_GA_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist

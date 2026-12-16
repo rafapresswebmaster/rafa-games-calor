@@ -16,7 +16,9 @@ Para comprobar las integraciones en un navegador, completa una partida con ubica
 
 ## Configuración y archivos de entorno
 
-La aplicación actual funciona sin claves de API ni variables personalizadas. La [plantilla pública](../.env.production.example) contiene únicamente comentarios. El archivo privado `.env.production` de la raíz está excluido de Git. Vite se ejecuta desde `app/` y el workflow no copia el archivo de la raíz ni importa automáticamente las variables del environment de GitHub.
+La variable opcional `VITE_GA_ID` activa Google Analytics 4. El workflow la lee desde las variables del repositorio. Para un build local de producción, pásala como variable de proceso o configúrala en `app/.env.production`. La [plantilla pública](../.env.production.example) deja el valor vacío.
+
+Google Analytics recibe la vista de página y los eventos `guess_submitted`, `guess_revealed` y `temperature_unit_changed`. Los eventos del juego incluyen la unidad y, al revelar el resultado, si la estimación quedó por debajo, por encima o fue exacta.
 
 Si se incorpora una opción pública, documenta su nombre y un valor ficticio en la plantilla, enlázala explícitamente en el paso de build y actualiza el código que la consume. Los valores `VITE_*` usados en el frontend quedan accesibles en el JavaScript distribuido. Las credenciales privadas requieren un componente de servidor.
 

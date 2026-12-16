@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { track } from "./analytics"
 import { difference, temperature } from "./weather"
 
 class Pacifico extends Phaser.Scene {
@@ -79,6 +80,7 @@ function showResult(newReveal = false) {
   status.textContent = ""
   score.hidden = false
   if (newReveal && error === 0) celebrate()
+  if (newReveal) track("guess_revealed", { outcome: score.dataset.outcome!, unit })
 }
 
 function editGuess() {
@@ -133,7 +135,9 @@ function enableHold(control: HTMLButtonElement, step: () => void) {
 enableHold(document.querySelector("#up")!, () => input.stepUp())
 enableHold(document.querySelector("#down")!, () => input.stepDown())
 unitButtons.forEach(toggle => toggle.addEventListener("click", () => {
+  if (unit === toggle.dataset.unit) return
   unit = toggle.dataset.unit!
+  track("temperature_unit_changed", { unit })
   unitButtons.forEach(item => item.setAttribute("aria-pressed", String(item === toggle)))
   document.querySelectorAll(".unit").forEach(label => { label.textContent = "°"+unit })
   if (Number.isFinite(guessC)) input.value = String(displayed(guessC))
@@ -188,6 +192,7 @@ async function findLocation() {
 form.onsubmit = async event => {
   event.preventDefault()
   if (button.disabled) return
+  track("guess_submitted", { unit })
   actualC = undefined
   result.value = "—"
   result.classList.remove("revealed")
