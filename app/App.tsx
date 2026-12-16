@@ -8,7 +8,7 @@ export default function App() {
     <button type="button" data-unit="C" aria-label="Celsius" aria-pressed="true">°C</button>
     <button type="button" data-unit="F" aria-label="Fahrenheit" aria-pressed="false">°F</button>
   </div></header>
-  <section><h1>¿A cuántos grados estamos?</h1>
+  <section><h1>¿A cuántos grados crees que estamos?</h1>
   <form>
     <div className="comparison">
       <div><label htmlFor="guess">Tu estimación <span className="unit">°C</span></label>
