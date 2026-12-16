@@ -23,6 +23,7 @@ export default function App() {
       </div>
       <div><label htmlFor="actual">Temperatura local <span className="unit">°C</span></label>
         <output id="actual" aria-live="polite">—</output>
+        <p id="apparent" role="status" hidden>Sensación térmica <strong id="apparent-value"></strong></p>
       </div>
     </div>
     <div id="manual-location" hidden>

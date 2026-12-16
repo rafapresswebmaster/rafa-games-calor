@@ -51,6 +51,8 @@ output.revealed {
 button[type=submit] { padding:12px 18px }
 p,footer { font-size:14px }
 p { margin:10px 0 0 }
+#apparent { text-align:center }
+#apparent strong { display:block; font-size:1.25rem }
 #status:empty { display:none }
 #score {
   position:relative;

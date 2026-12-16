@@ -37,6 +37,8 @@ const status = document.querySelector<HTMLElement>("#status")!
 const locationLabel = document.querySelector<HTMLElement>("#location")!
 const hint = status.textContent
 const result = document.querySelector<HTMLOutputElement>("#actual")!
+const apparent = document.querySelector<HTMLElement>("#apparent")!
+const apparentValue = document.querySelector<HTMLElement>("#apparent-value")!
 const score = document.querySelector<HTMLElement>("#score")!
 const scoreValue = document.querySelector<HTMLElement>("#score-value")!
 const scoreLabel = document.querySelector<HTMLElement>("#score-label")!
@@ -45,6 +47,7 @@ const unitButtons = document.querySelectorAll<HTMLButtonElement>("button[data-un
 let unit = "C"
 let guessC = input.valueAsNumber
 let actualC: number | undefined
+let apparentC: number | undefined
 
 function displayed(celsius: number) {
   return Number((unit === "F" ? celsius * 9 / 5 + 32 : celsius).toFixed(1))
@@ -71,6 +74,10 @@ function showResult(newReveal = false) {
   if (actualC === undefined) return
   const actual = displayed(actualC)
   result.value = actual.toLocaleString("es-CO") + " °" + unit
+  if (apparentC !== undefined) {
+    apparentValue.textContent = displayed(apparentC).toLocaleString("es-CO") + " °" + unit
+    apparent.hidden = false
+  }
   result.classList.add("revealed")
   const error = difference(input.valueAsNumber, actual)
   const high = input.valueAsNumber > actual
@@ -88,6 +95,7 @@ function editGuess() {
   actualC = undefined
   result.value = "—"
   result.classList.remove("revealed")
+  apparent.hidden = true
   score.hidden = true
   confetti.replaceChildren()
   status.textContent = hint
@@ -196,6 +204,7 @@ form.onsubmit = async event => {
   actualC = undefined
   result.value = "—"
   result.classList.remove("revealed")
+  apparent.hidden = true
   score.hidden = true
   confetti.replaceChildren()
   cityInput.disabled = button.disabled = controls.disabled = true
@@ -210,10 +219,13 @@ form.onsubmit = async event => {
     locationLabel.textContent = place.name || `Ubicación aproximada · Latitud ${latitude}°, longitud ${longitude}°`
     locationLabel.hidden = false
     if (!place.name) void showPlace(latitude, longitude, request)
-    const params = new URLSearchParams({latitude, longitude, current:"temperature_2m"})
+    const params = new URLSearchParams({latitude, longitude, current:"temperature_2m,apparent_temperature"})
     const response = await fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:AbortSignal.timeout(15000)})
     if (!response.ok) throw new Error("Servicio meteorológico no disponible. Inténtalo de nuevo en unos minutos.")
-    actualC = temperature(await response.json())
+    const weather = await response.json()
+    actualC = temperature(weather)
+    const feelsLike = weather.current?.apparent_temperature
+    apparentC = typeof feelsLike === "number" && Number.isFinite(feelsLike) ? feelsLike : undefined
     showResult(true)
   } catch (error) {
     status.textContent = error instanceof Error && error.name === "Error" ? error.message : "No se pudo consultar el servicio meteorológico. Revisa tu conexión e inténtalo de nuevo."
