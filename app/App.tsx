@@ -34,7 +34,11 @@ export default function App() {
   </form>
   <p id="status" role="status">Permite el acceso a tu ubicación para comparar tu estimación con la temperatura local.</p>
   <div id="score" role="status" hidden>
-    <strong id="score-value"></strong>
+    <div className="score-reading">
+      <img className="score-mascot score-sun" src={import.meta.env.BASE_URL + "score-sun.png"} alt="" />
+      <img className="score-mascot score-snowflake" src={import.meta.env.BASE_URL + "score-snowflake.png"} alt="" />
+      <strong id="score-value"></strong>
+    </div>
     <span id="score-label"></span>
     <div id="confetti" aria-hidden="true"></div>
   </div>

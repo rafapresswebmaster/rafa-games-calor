@@ -124,7 +124,11 @@ p { margin: 9px 0 0 }
 #score[data-outcome="low"] { --score-bg: #e4eef6; --score-line: #a0bbd1; --score-ink: #214c72 }
 #score[data-outcome="high"] { --score-bg: #fae7e4; --score-line: #dcada8; --score-ink: #8b3437 }
 #score[data-outcome="exact"] { --score-bg: #f7edd2; --score-line: #d9c084; --score-ink: #674716 }
-#score-value { display: block; font: 700 clamp(42px, 11vw, 82px)/1 var(--ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+.score-reading { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 20px) }
+.score-mascot { display: none; width: clamp(42px, 13vw, 86px); height: clamp(42px, 13vw, 86px); object-fit: contain; image-rendering: pixelated; flex: none }
+#score[data-outcome="high"] .score-sun,
+#score[data-outcome="low"] .score-snowflake { display: block }
+#score-value { display: block; min-width: 0; font: 700 clamp(42px, 11vw, 82px)/1 var(--ui); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
 #score-label { display: block; font-size: 13px; font-weight: 700; margin-top: 5px }
 #confetti { position: absolute; inset: 0; pointer-events: none }
 #confetti i { position: absolute; top: 50%; left: 50%; width: 7px; height: 10px }
