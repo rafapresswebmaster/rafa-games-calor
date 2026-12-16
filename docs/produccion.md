@@ -26,6 +26,16 @@ El parámetro de despliegue `BASE_PATH` proviene de GitHub Pages. El workflow lo
 
 ## Publicación y diagnóstico
 
+### Hosting de games.rafa.press
+
+El sitio público en LiteSpeed usa el build de Vite y los archivos versionados en `deploy/litespeed/`. Desde la raíz, con acceso SSH al hosting, ejecuta `$env:VITE_GA_ID = gh variable get VITE_GA_ID` y después `.\deploy\litespeed\publish.ps1`. El script instala los recursos antes de reemplazar las páginas de entrada.
+
+Si la política local de Windows impide ejecutar el script, usa `powershell.exe -NoProfile -ExecutionPolicy Bypass -File deploy/litespeed/publish.ps1` para aplicarlo únicamente a ese proceso.
+
+`.htaccess` reconoce los agentes de vista previa de redes sociales y buscadores en la ruta principal y en `index.html`. LiteSpeed les sirve `index.php`, que presenta contenido inicial renderizado en el servidor y reutiliza los metadatos Open Graph y Twitter del HTML compilado. Los navegadores reciben el punto de entrada estático de React. La caché distingue ambas respuestas mediante `Vary: User-Agent`. Edita los metadatos comunes en `app/index.html`.
+
+### GitHub Pages
+
 Un push a `main` activa **Deploy**. También se puede iniciar desde **Actions → Deploy → Run workflow**. El job usa Ubuntu, Node.js 22 y el environment `production`. Instala las dependencias con `npm ci`, compila desde `app/`, sube `app/dist/` y publica ese artefacto con GitHub Pages. El grupo de concurrencia `production` protege el despliegue en curso frente a la cancelación por un nuevo push.
 
 Abre la ejecución correspondiente al commit y comprueba el paso **Run actions/deploy-pages**. Sigue el enlace del environment y verifica que el juego carga estilos, responde a un cambio de unidad y permite revelar una temperatura. [Historial de despliegues](https://github.com/rafapresswebmaster/rafa-games-calor/actions/workflows/deploy.yml)

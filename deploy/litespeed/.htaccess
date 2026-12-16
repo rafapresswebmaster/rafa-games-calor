@@ -1,0 +1,12 @@
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} (facebookexternalhit|facebookcatalog|Facebot|Meta-ExternalAgent|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Discordbot|Slackbot|Pinterestbot|SkypeUriPreview|Googlebot|bingbot|DuckDuckBot|Applebot|crawler|spider) [NC]
+RewriteRule ^(?:index\.html)?$ index.php [L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "^index\.(html|php)$">
+        Header always merge Vary User-Agent
+        Header always set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
