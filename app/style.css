@@ -88,7 +88,7 @@ p { margin:10px 0 0 }
   }
 }
 #pacifico { overflow:hidden; border-radius:0 0 12px 12px }
-canvas { display:block; width:100%; height:clamp(52px,10vw,88px); object-fit:cover; object-position:center 47% }
+#pacifico canvas { display:block; width:100%; height:auto; image-rendering:pixelated }
 footer { padding:12px 0; color:#f4c6ae }
 a { color:inherit }
 :focus-visible { outline:3px solid #db6829; outline-offset:2px }
