@@ -39,6 +39,40 @@ output.revealed {
 button[type=submit] { padding:12px 18px }
 p,footer { font-size:14px }
 p { margin:10px 0 0 }
+#status:empty { display:none }
+#score {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:18px;
+  padding:14px 12px 18px;
+  border:1px solid var(--score-accent);
+  border-radius:12px;
+  color:#fff;
+  text-align:center;
+  background:radial-gradient(ellipse at top,var(--score-glow),transparent 78%),var(--score-bg);
+  box-shadow:0 6px 18px #46171b35,inset 0 0 0 3px #ffffff15;
+}
+#score[data-outcome="low"] { --score-bg:#10244c; --score-glow:#245bb0; --score-accent:#aee9ff }
+#score[data-outcome="high"] { --score-bg:#5b1125; --score-glow:#a82538; --score-accent:#ffc3bb }
+#score[data-outcome="exact"] { --score-bg:#433016; --score-glow:#68501b; --score-accent:#ffe499 }
+#score-value {
+  display:block;
+  color:var(--score-accent);
+  font:bold clamp(42px,10vw,76px)/1.05 Georgia,serif;
+  overflow-wrap:anywhere;
+  text-shadow:0 2px 14px #ffffff38;
+}
+#score-label { display:block; margin-top:5px; font-weight:bold }
+#confetti { position:absolute; inset:0; pointer-events:none }
+#confetti i { position:absolute; top:50%; left:50%; width:7px; height:11px; border-radius:2px }
+@media (prefers-reduced-motion:no-preference) {
+  #score:not([hidden]) { animation:score-reveal 420ms ease-out }
+  @keyframes score-reveal {
+    from { transform:translateY(6px) scale(.98); opacity:.45 }
+    to { transform:translateY(0) scale(1); opacity:1 }
+  }
+}
 #pacifico { overflow:hidden; border-radius:0 0 12px 12px }
 canvas { display:block; width:100%; height:clamp(52px,10vw,88px); object-fit:cover; object-position:center 47% }
 footer { padding:12px 0; color:#f4c6ae }

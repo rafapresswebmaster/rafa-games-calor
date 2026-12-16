@@ -29,6 +29,11 @@ export default function App() {
     <button type="submit">Revelar temperatura ↗</button>
   </form>
   <p id="status" role="status">Permite el acceso a tu ubicación para comparar tu estimación con la temperatura local.</p>
+  <div id="score" role="status" hidden>
+    <strong id="score-value"></strong>
+    <span id="score-label"></span>
+    <div id="confetti" aria-hidden="true"></div>
+  </div>
   <p id="location" hidden></p></section>
   <div id="pacifico" aria-hidden="true"></div>
   <footer>Datos meteorológicos de <a href="https://open-meteo.com/">Open-Meteo</a></footer>

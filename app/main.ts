@@ -36,6 +36,10 @@ const status = document.querySelector<HTMLElement>("#status")!
 const locationLabel = document.querySelector<HTMLElement>("#location")!
 const hint = status.textContent
 const result = document.querySelector<HTMLOutputElement>("#actual")!
+const score = document.querySelector<HTMLElement>("#score")!
+const scoreValue = document.querySelector<HTMLElement>("#score-value")!
+const scoreLabel = document.querySelector<HTMLElement>("#score-label")!
+const confetti = document.querySelector<HTMLElement>("#confetti")!
 const unitButtons = document.querySelectorAll<HTMLButtonElement>("button[data-unit]")
 let unit = "C"
 let guessC = input.valueAsNumber
@@ -45,13 +49,36 @@ function displayed(celsius: number) {
   return Number((unit === "F" ? celsius * 9 / 5 + 32 : celsius).toFixed(1))
 }
 
-function showResult() {
+function celebrate() {
+  if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return
+  const colors = ["#ffd166", "#ff686b", "#53d8fb", "#a7f28c"]
+  for (let index = 0; index < 28; index++) {
+    const piece = document.createElement("i")
+    const angle = index * 2.4
+    const distance = 48 + Math.random() * 118
+    piece.style.backgroundColor = colors[index % colors.length]
+    confetti.append(piece)
+    const animation = piece.animate([
+      { transform: "translate(0, 0)", opacity: 1 },
+      { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance + 24}px) rotate(${index * 39}deg)`, opacity: 0 }
+    ], { duration: 750 + Math.random() * 250, easing: "cubic-bezier(.15,.65,.35,1)" })
+    animation.finished.then(() => piece.remove(), () => piece.remove())
+  }
+}
+
+function showResult(newReveal = false) {
   if (actualC === undefined) return
   const actual = displayed(actualC)
   result.value = actual.toLocaleString("es-CO")
   result.classList.add("revealed")
   const error = difference(input.valueAsNumber, actual)
-  status.textContent = error === 0 ? "¡Acertaste!" : "Tu estimación quedó "+error.toLocaleString("es-CO")+" °"+unit+" "+(input.valueAsNumber > actual ? "por encima." : "por debajo.")
+  const high = input.valueAsNumber > actual
+  score.dataset.outcome = error === 0 ? "exact" : high ? "high" : "low"
+  scoreValue.textContent = error.toLocaleString("es-CO") + " °" + unit
+  scoreLabel.textContent = error === 0 ? "¡Acertaste!" : high ? "Por encima de la temperatura real" : "Por debajo de la temperatura real"
+  status.textContent = ""
+  score.hidden = false
+  if (newReveal && error === 0) celebrate()
 }
 
 function editGuess() {
@@ -59,6 +86,8 @@ function editGuess() {
   actualC = undefined
   result.value = "—"
   result.classList.remove("revealed")
+  score.hidden = true
+  confetti.replaceChildren()
   status.textContent = hint
 }
 
@@ -162,6 +191,8 @@ form.onsubmit = async event => {
   actualC = undefined
   result.value = "—"
   result.classList.remove("revealed")
+  score.hidden = true
+  confetti.replaceChildren()
   cityInput.disabled = button.disabled = controls.disabled = true
   try {
     const request = ++locationRequest
@@ -178,7 +209,7 @@ form.onsubmit = async event => {
     const response = await fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:AbortSignal.timeout(15000)})
     if (!response.ok) throw new Error("Servicio meteorológico no disponible. Inténtalo de nuevo en unos minutos.")
     actualC = temperature(await response.json())
-    showResult()
+    showResult(true)
   } catch (error) {
     status.textContent = error instanceof Error && error.name === "Error" ? error.message : "No se pudo consultar el servicio meteorológico. Revisa tu conexión e inténtalo de nuevo."
   } finally {
