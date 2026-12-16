@@ -21,8 +21,8 @@ El resultado indica la diferencia y si la estimación quedó por encima o por de
 | Archivo | Responsabilidad |
 | --- | --- |
 | `app/index.html` y `app/entry.tsx` | Definen el documento en español, cargan los estilos y montan la raíz de React. |
-| `app/App.tsx` | Renderiza el formulario, el selector de unidad, los mensajes y el contenedor de la ilustración. |
-| `app/main.ts` | Conecta los controles con el DOM, mantiene el estado de la partida, consulta los servicios y dibuja la costa con Phaser. |
+| `app/App.tsx` | Renderiza el formulario, el selector de unidad, las lecturas y los mensajes. |
+| `app/main.ts` | Conecta los controles con el DOM, mantiene el estado de la partida, consulta los servicios. |
 | `app/weather.ts` | Valida la lectura meteorológica y calcula el error absoluto redondeado a una décima. |
 | `app/style.css` | Define la presentación del juego y sus controles. |
 | `app/weather.test.ts` | Comprueba el cálculo, la validación y el marcado inicial del formulario. |

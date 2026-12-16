@@ -39,7 +39,6 @@ export default function App() {
     <div id="confetti" aria-hidden="true"></div>
   </div>
   <p id="location" hidden></p></section>
-  <div id="pacifico" aria-hidden="true"></div>
   <footer>Datos meteorológicos de <a href="https://open-meteo.com/">Open-Meteo</a></footer>
 </main>
   )

@@ -1,6 +1,6 @@
 # Arquitectura y servicios
 
-React monta el formulario. Después del montaje, un efecto importa dinámicamente `main.ts`, que busca elementos por ID o selector y registra los eventos. Al renombrar un control, actualiza tanto el JSX como su selector. Phaser crea un lienzo decorativo de 640 × 245 píxeles dentro de `#pacifico`. El formulario y los mensajes utilizan elementos HTML independientes del lienzo.
+React monta el formulario. Después del montaje, un efecto importa dinámicamente `main.ts`, que busca elementos por ID o selector y registra los eventos. Al renombrar un control, actualiza tanto el JSX como su selector.
 
 ## Ciclo de una consulta
 

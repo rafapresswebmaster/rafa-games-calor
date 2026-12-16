@@ -1,68 +1,6 @@
-import Phaser from "phaser"
 import { track } from "./analytics"
 import { difference, temperature } from "./weather"
 
-class Pacifico extends Phaser.Scene {
-  create() {
-    const graphics = this.add.graphics()
-    const tile = (color: number, x: number, y: number, width: number, height = 1) =>
-      graphics.fillStyle(color).fillRect(x, y, width, height)
-
-    // Sunset bands, soft clouds, and a sun drawn one pixel row at a time.
-    const sky = [0x615182, 0x81648d, 0xa87997, 0xcb8b9b, 0xe9a495, 0xf6bc93, 0xffcf9a]
-    sky.forEach((color, row) => tile(color, 0, row * 5, 160, 5))
-    for (const [x, y, width] of [[18, 10, 24], [66, 16, 17], [128, 8, 22], [123, 23, 18]]) {
-      tile(0xdba1ab, x + 4, y, width - 8, 2)
-      tile(0xefb6b1, x, y + 2, width, 2)
-      tile(0xdba1ab, x + 2, y + 4, width - 5)
-    }
-    for (let row = -9; row <= 9; row++) {
-      const halfWidth = Math.floor(Math.sqrt(100 - row * row))
-      tile(row < 4 ? 0xffe7ad : 0xffcf82, 108 - halfWidth, 23 + row, halfWidth * 2 + 1)
-    }
-
-    const sea = [0xa67b91, 0x8c738d, 0x726883, 0x5e5d79, 0x514d6b]
-    sea.forEach((color, row) => tile(color, 0, 33 + row * 6, 160, 6))
-    for (let row = 0; row < 11; row++) {
-      const y = 34 + row * 2
-      const x = 91 + (row * 13) % 16
-      tile(row < 4 ? 0xffd79d : 0xeeb2a1, x, y, 19 + (row * 7) % 13)
-      tile(0xbb8d9e, 53 + (row * 11) % 34, y + 1, 8 + row % 6)
-      tile(0xbb8d9e, 132 + (row * 7) % 13, y + 1, 6 + row % 5)
-    }
-
-    // A stepped headland with a cabin and warm window light.
-    const shore = [51, 51, 48, 45, 41, 35, 29, 24, 20, 16, 13, 10, 7]
-    shore.forEach((width, row) => {
-      tile(0x3c414f, 0, 49 - row, width, 60 - (49 - row))
-      tile(0x65706a, 0, 49 - row, width)
-    })
-    tile(0x39463f, 13, 47, 29, 13)
-    tile(0x835550, 22, 37, 19, 11)
-    tile(0xad7561, 23, 38, 12, 9)
-    tile(0x594650, 34, 29, 3, 7)
-    for (let row = 0; row < 7; row++) {
-      tile(row < 5 ? 0x75515c : 0x543b4c, 30 - row * 2, 31 + row, 3 + row * 4)
-    }
-    tile(0xf5ac6a, 25, 39, 6, 5)
-    tile(0xffdf9a, 26, 40, 4, 3)
-    tile(0xa86a58, 28, 39, 1, 5)
-    tile(0x563d4a, 35, 40, 4, 8)
-    tile(0xffd399, 36, 42, 1, 2)
-    tile(0xa28472, 32, 48, 10, 2)
-    tile(0xc3a2ad, 35, 26, 4, 1)
-    tile(0xdab0b8, 38, 23, 5, 1)
-
-    for (const [x, y, height] of [[6, 42, 18], [14, 46, 14], [47, 56, 12]]) {
-      tile(0x3a3244, x, y - height, 2, height + 3)
-      for (let level = 0; level < 3; level++) {
-        const width = 4 + level * 4
-        tile(0x343e48, x + 1 - width / 2, y - height + 2 + level * 3, width, 4)
-      }
-    }
-    tile(0x4c4959, 0, 57, 160, 3)
-  }
-}
 const input = document.querySelector<HTMLInputElement>("#guess")!
 const form = document.querySelector("form")!
 const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!
@@ -185,7 +123,6 @@ unitButtons.forEach(toggle => toggle.addEventListener("click", () => {
   if (Number.isFinite(guessC)) input.value = String(displayed(guessC))
   showResult()
 }))
-new Phaser.Game({type:Phaser.CANVAS,parent:"pacifico",width:160,height:60,pixelArt:true,backgroundColor:"#615182",scene:Pacifico,audio:{noAudio:true}})
 let locationRequest = 0
 async function showPlace(latitude: string, longitude: string, request: number) {
   const params = new URLSearchParams({latitude, longitude, localityLanguage:"es"})
