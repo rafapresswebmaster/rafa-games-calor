@@ -13,7 +13,10 @@ export default function App() {
     <div className="comparison">
       <div><label htmlFor="guess">Tu estimación <span className="unit">°C</span></label>
         <fieldset className="controls" aria-label="Ajustar la estimación">
-          <input id="guess" type="number" inputMode="decimal" step="0.1" defaultValue="25" required />
+          <div className="guess-value">
+            <input id="guess" type="number" inputMode="decimal" step="0.1" defaultValue="25" required />
+            <span className="unit" aria-hidden="true">°C</span>
+          </div>
           <button id="down" type="button" aria-label="Bajar la temperatura">−</button>
           <button id="up" type="button" aria-label="Subir la temperatura">+</button>
         </fieldset>

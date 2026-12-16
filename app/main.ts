@@ -69,7 +69,7 @@ function celebrate() {
 function showResult(newReveal = false) {
   if (actualC === undefined) return
   const actual = displayed(actualC)
-  result.value = actual.toLocaleString("es-CO")
+  result.value = actual.toLocaleString("es-CO") + " °" + unit
   result.classList.add("revealed")
   const error = difference(input.valueAsNumber, actual)
   const high = input.valueAsNumber > actual
