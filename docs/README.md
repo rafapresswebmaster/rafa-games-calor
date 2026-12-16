@@ -1,6 +1,6 @@
-# Mega Niño
+# Adivina la Temperatura
 
-Mega Niño es un juego web en español. La persona estima la temperatura de su ubicación y la compara con el dato actual de Open-Meteo. La aplicación se ejecuta en el navegador y se distribuye como un sitio estático. [Abrir el juego](https://rafapresswebmaster.github.io/rafa-games-calor/)
+Adivina la Temperatura es un juego web en español. La persona estima la temperatura de su ubicación y la compara con el dato actual de Open-Meteo. La aplicación se ejecuta en el navegador y se distribuye como un sitio estático. [Abrir el juego](https://games.rafa.press/calor/app/)
 
 ## Desarrollo local
 

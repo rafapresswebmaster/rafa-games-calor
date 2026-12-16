@@ -4,7 +4,7 @@ export default function App() {
   useEffect(() => { void import("./main") }, [])
   return (
 <main>
-  <header><b>Mega Niño</b><div role="group" aria-label="Unidad de temperatura">
+  <header><b>Adivina la Temperatura</b><div role="group" aria-label="Unidad de temperatura">
     <button type="button" data-unit="C" aria-label="Celsius" aria-pressed="true">°C</button>
     <button type="button" data-unit="F" aria-label="Fahrenheit" aria-pressed="false">°F</button>
   </div></header>
