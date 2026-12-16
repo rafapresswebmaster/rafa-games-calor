@@ -1,19 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap");
+
 * { box-sizing: border-box }
 
 :root {
   color-scheme: light;
-  --paper: #fffaf0;
-  --ink: #392c34;
-  --muted: #6d5962;
-  --line: #ddcfc4;
-  --berry: #593f58;
-  --digits: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --paper: #fff1de;
+  --ink: #491e24;
+  --muted: #783e41;
+  --line: #aa625b;
+  --berry: #a3333c;
+  --digits: "Pixelify Sans", ui-monospace, monospace;
 }
 
 body {
   margin: 0;
-  background: #f4eae0;
-  color: var(--ink);
+  background: #541d28;
+  background-image: repeating-linear-gradient(0deg, #fff1de08 0 1px, transparent 1px 4px);
+  color: var(--paper);
   font: 16px/1.5 "DM Sans", system-ui, sans-serif;
 }
 
@@ -24,14 +27,33 @@ main {
 }
 
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px }
-header b { color: var(--berry); font: 700 1rem var(--digits) }
-button, input { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 0 }
-button { background: #f7eee5; font-weight: 700; cursor: pointer; min-height: 44px; touch-action: manipulation }
+header b { color: #ffe0aa; font: 700 clamp(24px, 5vw, 32px)/1 var(--digits); text-shadow: 2px 2px #321218 }
+button, input { font: inherit; color: inherit; border: 2px solid var(--line); border-radius: 0 }
+button {
+  background: #f9d8bd;
+  box-shadow: inset 0 2px #ffebd4, inset 0 -3px #b86a63;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px #47182066 }
 button:disabled { opacity: .6 }
-header button { min-width: 44px; padding: 4px 10px }
-header button[aria-pressed=true], button[type=submit] { background: var(--berry); color: white; border-color: var(--berry) }
-section { background: var(--paper); border: 1px solid var(--line); box-shadow: 4px 4px #e3d4ca; padding: clamp(14px, 4vw, 32px) }
-h1 { margin: 0; font-size: clamp(19px, 4vw, 27px); line-height: 1.2 }
+header button { min-width: 44px; padding: 4px 10px; color: var(--ink); font: 700 18px var(--digits) }
+header button[aria-pressed=true], button[type=submit] {
+  background: var(--berry);
+  color: #fff5de;
+  border-color: #631f29;
+  box-shadow: inset 0 2px #d47670, inset 0 -4px #75232e;
+}
+section {
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid #d89678;
+  box-shadow: 4px 0 #35151e, -4px 0 #35151e, 0 -4px #35151e, 0 5px #35151e, 0 9px #35151e80, inset 0 0 0 2px #ffe4bf;
+  padding: clamp(14px, 4vw, 32px);
+}
+h1 { margin: 0; font: 700 clamp(25px, 5vw, 36px)/1.05 var(--digits) }
 
 .comparison {
   display: grid;
@@ -48,7 +70,7 @@ label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px
   top: 7px;
   right: 7px;
   color: var(--muted);
-  font: 700 12px var(--digits);
+  font: 700 16px var(--digits);
   pointer-events: none;
 }
 
@@ -61,25 +83,26 @@ input, output {
   min-height: clamp(76px, 15vw, 114px);
   padding: 18px 4px 8px;
   text-align: center;
-  font: 700 clamp(34px, 8vw, 65px)/1 var(--digits);
+  font: 700 clamp(40px, 10vw, 76px)/1 var(--digits);
   font-variant-numeric: tabular-nums;
 }
-#guess { background: #fffdfa; appearance: textfield }
+#guess { background: #fff9ec; appearance: textfield; box-shadow: inset 0 3px #efd0bc }
 #guess::-webkit-inner-spin-button { appearance: none }
 #actual {
   display: grid;
   place-items: center;
-  background: #f6eee6;
+  background: #f6dfcd;
   color: var(--muted);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  box-shadow: inset 0 3px #e7beaa;
   overflow-wrap: anywhere;
 }
-#actual.revealed { color: var(--ink); font-size: clamp(24px, 5.8vw, 56px) }
+#actual.revealed { color: var(--ink); font-size: clamp(30px, 7vw, 64px) }
 #apparent { text-align: center; font-size: 12px }
 #apparent strong { display: block; color: var(--ink); font: 700 clamp(16px, 4vw, 23px) var(--digits) }
 #manual-location { margin-bottom: 12px }
 #city { background: #fffdfa; padding: 10px }
-button[type=submit] { width: 100%; padding: 10px 14px }
+button[type=submit] { width: 100%; padding: 10px 14px; font: 700 21px var(--digits) }
 
 p, footer { color: var(--muted); font-size: 13px }
 p { margin: 9px 0 0 }
@@ -90,7 +113,8 @@ p { margin: 9px 0 0 }
   overflow: hidden;
   margin-top: 16px;
   padding: 13px 8px;
-  border: 1px solid var(--score-line);
+  border: 2px solid var(--score-line);
+  box-shadow: inset 0 -4px var(--score-line);
   background: var(--score-bg);
   color: var(--score-ink);
   text-align: center;
@@ -109,6 +133,6 @@ p { margin: 9px 0 0 }
     to { transform: translateY(0); opacity: 1 }
   }
 }
-footer { padding-top: 14px; font-size: 12px }
+footer { padding-top: 18px; color: #f4c9b9; font-size: 12px }
 a { color: inherit }
-:focus-visible { outline: 3px solid #905b7b; outline-offset: 2px }
+:focus-visible { outline: 3px solid #cb5260; outline-offset: 2px }
